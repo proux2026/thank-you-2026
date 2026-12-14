@@ -3,10 +3,10 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<title>Our 2026, month by month — from Viedoc</title>
+<title>2026, at Viedoc</title>
 <meta name="description" content="A little thank-you for a year well spent together.">
 <meta name="robots" content="noindex, nofollow">
-<meta property="og:title" content="Our 2026, month by month">
+<meta property="og:title" content="2026, at Viedoc">
 <meta property="og:description" content="A little thank-you from everyone at Viedoc.">
 <meta property="og:type" content="website">
 <meta name="theme-color" content="#3C3184">
@@ -25,7 +25,7 @@
 *{box-sizing:border-box;font-synthesis:none}
 [hidden]{display:none!important}
 html,body{margin:0;min-height:100%;font-family:var(--font);font-weight:400;color:#fff;-webkit-font-smoothing:antialiased;overflow-x:hidden}
-body{min-height:100svh;background:linear-gradient(180deg,#3C3184 0%,#5F51B8 55%,#B69BE0 86%,#F0B9D8 100%) fixed}
+body{min-height:100svh;background:radial-gradient(70% 38% at 12% 8%,rgba(255,134,95,.22),transparent 70%),radial-gradient(60% 34% at 92% 26%,rgba(18,149,216,.26),transparent 72%),radial-gradient(80% 30% at 50% 62%,rgba(125,198,160,.12),transparent 75%),linear-gradient(180deg,#3C3184 0%,#5F51B8 55%,#B69BE0 86%,#F0B9D8 100%) fixed}
 h1,h2,h3,p{font-weight:400;margin:0}
 #fx{position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:0}
 .hills{position:fixed;left:0;right:0;bottom:0;width:100%;height:22vh;min-height:110px;z-index:1;pointer-events:none}
@@ -65,15 +65,18 @@ main{position:relative;z-index:2;min-height:100svh;display:flex;flex-direction:c
 /* scene */
 .bar{display:flex;justify-content:space-between;align-items:baseline;gap:12px;margin-top:4px}
 .bar .count{display:none;font-size:15px;background:rgba(36,27,74,.38);padding:4px 12px;border-radius:999px}
-.bar .hint{font-size:17px}
-.world{position:relative;width:min(100%,360px);aspect-ratio:1;margin:8px auto 0}
+.bar .hint{font-size:15px;color:#E3E7FF}
+.world{position:relative;width:min(100%,360px);aspect-ratio:1;margin:18px auto 0}
+.world::before{content:"";position:absolute;inset:4%;border-radius:50%;pointer-events:none;background:radial-gradient(circle,rgba(167,178,231,.42) 0%,rgba(142,125,210,.2) 42%,rgba(142,125,210,0) 70%);animation:glow 6s ease-in-out infinite}
+.world::after{content:"";position:absolute;inset:10%;border-radius:50%;pointer-events:none;border:1px dashed rgba(255,255,255,.22)}
+@keyframes glow{0%,100%{opacity:.75;transform:scale(1)}50%{opacity:1;transform:scale(1.05)}}
 .disc-wrap{position:absolute;left:23%;top:23%;width:54%;height:54%;filter:drop-shadow(0 8px 14px rgba(20,10,60,.35))}
 .ring{position:absolute;inset:0;animation:spin 140s linear infinite}
 @keyframes spin{to{transform:rotate(360deg)}}
 @keyframes unspin{to{transform:rotate(-360deg)}}
-.slot{position:absolute;width:17%;transform:translate(-50%,-50%)}
+.slot{position:absolute;width:16.8%;transform:translate(-50%,-50%)}
 .kid{display:block;position:relative;width:100%;padding:0;border:0;background:none;cursor:pointer;animation:unspin 140s linear infinite}
-.kid svg{display:block;width:100%;height:auto;overflow:visible;filter:saturate(.25) brightness(.82);transition:filter .6s}
+.kid svg{display:block;width:100%;height:auto;overflow:visible;filter:saturate(.4) brightness(.94);transition:filter .6s}
 .kid .open{display:none}
 .kid.lit .open{display:inline}.kid.lit .closed{display:none}
 .kid.lit svg{filter:none;animation:bob 3s ease-in-out infinite}
@@ -83,9 +86,10 @@ main{position:relative;z-index:2;min-height:100svh;display:flex;flex-direction:c
 @keyframes bob{0%,100%{transform:translateY(0)}50%{transform:translateY(-2px)}}
 @keyframes hop{0%{transform:translateY(0)}35%{transform:translateY(-8px)}100%{transform:none}}
 @keyframes blink{0%,93%,100%{transform:scaleY(1)}96%{transform:scaleY(.1)}}
-.card{width:100%;min-height:150px;margin-top:12px;padding:18px 22px;border-radius:26px;background:var(--cream);color:var(--ink);
-  box-shadow:0 6px 0 rgba(36,27,74,.25)}
-.card .m{font-size:13px;letter-spacing:.1em;text-transform:uppercase;color:#5B4BB0}
+.card{--c:#8E7DD2;position:relative;width:100%;min-height:150px;margin-top:22px;padding:20px 24px 22px;border-radius:30px;background:linear-gradient(180deg,#FFFDF7,var(--cream));color:var(--ink);
+  box-shadow:0 6px 0 rgba(36,27,74,.25),0 22px 40px rgba(20,10,60,.28);transition:box-shadow .4s}
+.card .m{display:inline-flex;align-items:center;gap:8px;font-size:13px;letter-spacing:.1em;text-transform:uppercase;color:#4A3B9A;background:rgba(142,125,210,.16);padding:5px 12px 5px 10px;border-radius:999px}
+.card .m::before{content:"";width:9px;height:9px;border-radius:50%;background:var(--c);box-shadow:0 0 0 3px rgba(255,255,255,.7)}
 .card .hello{font-size:clamp(26px,7.6vw,34px);line-height:1.1;letter-spacing:-.01em;margin-top:4px;color:#5B4BB0}
 .card .t{font-size:clamp(17px,4.5vw,20px);line-height:1.4;margin-top:6px;animation:fade .5s ease both}
 .card .t.big{font-size:clamp(20px,5.6vw,25px);line-height:1.3;color:#5B4BB0;margin-top:8px}
@@ -96,9 +100,19 @@ main{position:relative;z-index:2;min-height:100svh;display:flex;flex-direction:c
 .thanks{font-size:clamp(54px,16vw,108px);line-height:1;letter-spacing:-.03em}
 .thanks .ch{display:inline-block;animation:letter .9s cubic-bezier(.2,.8,.2,1) both}
 @keyframes letter{from{opacity:0;transform:translateY(28px) scale(.85)}to{opacity:1;transform:none}}
-.mon{display:block;margin-top:1px;font-size:10px;letter-spacing:.06em;text-transform:uppercase;color:#fff;opacity:.8;text-align:center}
+.mon{display:block;margin-top:2px;font-size:12px;letter-spacing:.07em;text-transform:uppercase;color:#fff;opacity:.92;text-align:center;text-shadow:0 1px 4px rgba(20,10,60,.7)}
 .kid.lit .mon{opacity:1;color:var(--yellow)}
-/* the single reveal button */
+/* the single reveal: a shaking envelope */
+.envbtn{position:relative;width:min(76vw,320px);aspect-ratio:160/110;border:0;background:none;padding:0;cursor:pointer;-webkit-tap-highlight-color:transparent;
+  filter:drop-shadow(0 0 26px rgba(244,180,61,.7)) drop-shadow(0 12px 18px rgba(20,10,60,.45));animation:envshake 2.2s ease-in-out infinite}
+.envbtn svg{display:block;width:100%;height:100%;overflow:visible}
+.envbtn .eb{fill:#F3EFFB}.envbtn .el{fill:none;stroke:#CFC6EE;stroke-width:1.2;stroke-linecap:round}
+.envbtn .ef{fill:#F4B43D;stroke:#C58B1B;stroke-width:1.2;stroke-linejoin:round;transform-box:view-box;transform-origin:80px 3px}
+.envbtn .es{fill:#FFE29A;stroke:#C58B1B;stroke-width:1.2}
+.envbtn.open{animation:none;transform:scale(1.08)}
+.envbtn.open .ef{animation:flapup .7s ease forwards}
+@keyframes flapup{to{transform:scaleY(.12);opacity:.5}}
+@keyframes envshake{0%,55%,100%{transform:none}6%{transform:translateX(-5px) rotate(-3.5deg)}12%{transform:translateX(5px) rotate(3.5deg)}18%{transform:translateX(-4px) rotate(-3deg)}24%{transform:translateX(4px) rotate(3deg)}30%{transform:translateX(-2px) rotate(-1.5deg)}36%{transform:translateX(2px) rotate(1.5deg)}42%{transform:none}}
 .orbbtn{position:relative;width:min(58vw,230px);aspect-ratio:1;border:0;border-radius:50%;cursor:pointer;font:inherit;
   font-size:clamp(21px,6vw,28px);line-height:1.2;color:var(--ink);
   background:radial-gradient(circle at 35% 28%,#FFE29A,#F4B43D 58%,#E39A1A);
@@ -120,13 +134,13 @@ main{position:relative;z-index:2;min-height:100svh;display:flex;flex-direction:c
 .actions{display:flex;flex-wrap:wrap;gap:12px;justify-content:center;margin-top:28px}
 .toast{min-height:22px;margin-top:6px;font-size:14px;color:#fff}
 @media(prefers-reduced-motion:reduce){
-  .ring,.kid,.hero,.kid.lit svg,.kid.lit .eyes,.orbbtn::before,.orbbtn::after{animation:none}
+  .ring,.kid,.hero,.kid.lit svg,.kid.lit .eyes,.envbtn{animation:none}
   .screen,.card .t{animation:none}
 }
 </style>
 </head>
 <body>
-<!-- Viedoc holiday page, CUSTOMER version (external): edit the PEOPLE list and YEAR in the script below. -->
+<!-- Viedoc holiday page, CUSTOMER version (external, critique applied): edit the PEOPLE list and YEAR in the script below. -->
 
 <canvas id="fx" aria-hidden="true"></canvas>
 <svg class="hills" viewBox="0 0 1000 200" preserveAspectRatio="none" aria-hidden="true">
@@ -143,15 +157,15 @@ main{position:relative;z-index:2;min-height:100svh;display:flex;flex-direction:c
 
   <section class="screen center" id="intro">
     <div class="hero" id="heroDisc"></div>
-    <p class="eyebrow" id="forYou">For you</p>
-    <h1 class="big">Our <span id="yr">2026</span>, <em>month by month</em></h1>
+    <p class="eyebrow" id="forYou" hidden>For you</p>
+    <h1 class="big"><span id="yr">2026</span>, <em>at Viedoc</em></h1>
     <p class="lede">A little thank-you for a year well spent together.</p>
     <p style="margin-top:28px"><button class="btn" id="begin" type="button">Begin</button></p>
     <p class="fine">About one minute. Soft chimes, if you like.</p>
   </section>
 
   <section class="screen scene" id="scene" hidden>
-    <div class="bar"><span class="hint">Our year, month by month</span><span class="count" id="count" aria-live="polite">2026</span></div>
+    <div class="bar"><span class="hint">Tap anyone to stay a little longer</span><span class="count" id="count" aria-live="polite">2026</span></div>
     <div class="world" id="world">
       <div class="disc-wrap" id="sceneDisc"></div>
       <div class="ring" id="ring"></div>
@@ -160,7 +174,7 @@ main{position:relative;z-index:2;min-height:100svh;display:flex;flex-direction:c
   </section>
 
   <section class="screen center" id="gate" hidden>
-    <button class="orbbtn" id="reveal" type="button"><span>Open your<br>thank you</span></button>
+    <button class="envbtn" id="reveal" type="button" aria-label="Open the envelope"><svg viewBox="0 0 160 110" aria-hidden="true"><rect class="eb" width="160" height="110" rx="7"/><path class="el" d="M0 108 L66 52 M160 108 L94 52 M0 2 L62 54 M160 2 L98 54"/><path class="ef" d="M3 3 L157 3 L80 56 Z"/><circle class="es" cx="80" cy="56" r="9"/></svg></button>
   </section>
 
   <section class="screen center" id="finale" hidden>
@@ -225,7 +239,7 @@ main{position:relative;z-index:2;min-height:100svh;display:flex;flex-direction:c
   var from=(q.get("from")||"").trim().slice(0,40);
   var $=function(id){return document.getElementById(id)};
   $("yr").textContent=YEAR;
-  if(to)$("forYou").textContent="For "+to;
+  if(to){$("forYou").textContent="For "+to;$("forYou").hidden=false}
   var reduce=matchMedia("(prefers-reduced-motion: reduce)").matches;
   var lit={},order=[],soundOn=true,actx=null,selected=-1;
 
@@ -252,7 +266,7 @@ main{position:relative;z-index:2;min-height:100svh;display:flex;flex-direction:c
   function disc(id){
     var segs="",r=46,i,a1,a2;
     for(i=0;i<12;i++){
-      a1=(i*30+4-90)*Math.PI/180;a2=(i*30+26-90)*Math.PI/180;
+      a1=(i*30-12-90)*Math.PI/180;a2=(i*30+12-90)*Math.PI/180;
       segs+='<path class="seg" data-i="'+i+'" d="M'+(50+r*Math.cos(a1)).toFixed(2)+' '+(50+r*Math.sin(a1)).toFixed(2)+' A'+r+' '+r+' 0 0 1 '+(50+r*Math.cos(a2)).toFixed(2)+' '+(50+r*Math.sin(a2)).toFixed(2)+'"/>';
     }
     return '<svg class="disc" viewBox="0 0 100 100" role="img" aria-label="Viedoc"><defs>'+
@@ -265,7 +279,7 @@ main{position:relative;z-index:2;min-height:100svh;display:flex;flex-direction:c
   function paint(){
     Array.prototype.forEach.call(document.querySelectorAll(".seg"),function(s){
       var n=+s.getAttribute("data-i");
-      s.style.stroke=n<order.length?COLORS[order[n]%6]:"";
+      s.style.stroke=lit[n]?COLORS[n%6]:"";
     });
   }
   var INK="#2A1E3F";
@@ -360,7 +374,7 @@ main{position:relative;z-index:2;min-height:100svh;display:flex;flex-direction:c
   welcome();
   PEOPLE.forEach(function(f,i){
     var a=i*Math.PI*2/12,slot=document.createElement("div");slot.className="slot";
-    slot.style.left=(50+40*Math.sin(a)).toFixed(2)+"%";slot.style.top=(50-40*Math.cos(a)).toFixed(2)+"%";
+    slot.style.left=(50+42*Math.sin(a)).toFixed(2)+"%";slot.style.top=(50-42*Math.cos(a)).toFixed(2)+"%";
     var b=document.createElement("button");b.type="button";b.className="kid";b.innerHTML=person(i)+'<span class="mon" aria-hidden="true">'+f[0].slice(0,3)+'</span>';
     b.setAttribute("aria-label",label(i,false));
     b.addEventListener("click",function(){stopAuto();meet(i)});
@@ -379,7 +393,7 @@ main{position:relative;z-index:2;min-height:100svh;display:flex;flex-direction:c
     var r=b.getBoundingClientRect();burst(r.left+r.width/2,r.top+r.height/2,COLORS[i%6],first?16:8);
     b.setAttribute("aria-label",label(i,true));
     chime(NOTES[i],.13,2);
-    card.innerHTML="";
+    card.innerHTML="";card.style.setProperty("--c",COLORS[i%6]);
     var m=document.createElement("p");m.className="m";m.textContent=f[0];
     var t=document.createElement("p");t.className="t big";t.textContent=f[2];
     card.appendChild(m);card.appendChild(t);
@@ -409,7 +423,7 @@ main{position:relative;z-index:2;min-height:100svh;display:flex;flex-direction:c
   /* The reveal: one tap, a rising chime, a wash of light, then the thank-you */
   function reveal(){
     var btn=$("reveal"),r=btn.getBoundingClientRect(),fl=$("flash"),x=r.left+r.width/2,y=r.top+r.height/2;
-    btn.disabled=true;
+    btn.disabled=true;btn.classList.add("open");
     [0,2,3,5,7,9,11].forEach(function(n,k){setTimeout(function(){chime(NOTES[n],.09+k*.012,2.6)},k*110)});
     if(reduce){finale();return}
     fl.style.left=x+"px";fl.style.top=y+"px";void fl.offsetWidth;fl.classList.add("go");
@@ -423,8 +437,8 @@ main{position:relative;z-index:2;min-height:100svh;display:flex;flex-direction:c
   var cycle=null;
   function finale(){
     $("scene").hidden=true;$("gate").hidden=true;$("finale").hidden=false;
-    order=[];$("finDisc").innerHTML=disc("f");paint();
-    for(var n=0;n<12;n++)(function(n){setTimeout(function(){order.push(n);paint()},400+n*110)})(n);
+    order=[];lit={};$("finDisc").innerHTML=disc("f");paint();
+    for(var n=0;n<12;n++)(function(n){setTimeout(function(){order.push(n);lit[n]=1;paint()},400+n*110)})(n);
     var th=$("thanks");th.textContent="";
     "Thank you".split("").forEach(function(ch,i){
       var s=document.createElement("span");s.className="ch";s.setAttribute("aria-hidden","true");
@@ -447,7 +461,7 @@ main{position:relative;z-index:2;min-height:100svh;display:flex;flex-direction:c
   });
   $("again").addEventListener("click",function(){
     clearInterval(cycle);clearTimeout(gateTimer);gateTimer=null;lit={};order=[];selected=-1;$("count").textContent=YEAR;
-    $("reveal").disabled=false;$("gate").hidden=true;
+    $("reveal").disabled=false;$("reveal").classList.remove("open");$("gate").hidden=true;
     kids.forEach(function(b,i){b.classList.remove("lit","sel","hop");b.setAttribute("aria-label",label(i,false))});
     paint();welcome();
     $("scene").classList.remove("released");$("finale").hidden=true;$("scene").hidden=false;
@@ -456,7 +470,7 @@ main{position:relative;z-index:2;min-height:100svh;display:flex;flex-direction:c
   $("share").addEventListener("click",function(){
     var url=SITE,toast=$("toast");
     try{url=location.origin+location.pathname}catch(e){}
-    var data={title:"Our "+YEAR+", month by month",text:"A little thank-you from Viedoc.",url:url};
+    var data={title:YEAR+", at Viedoc",text:"A little thank-you from Viedoc.",url:url};
     if(navigator.share){navigator.share(data).catch(function(){})}
     else if(navigator.clipboard){navigator.clipboard.writeText(url).then(function(){toast.textContent="Link copied."},function(){toast.textContent="Copy the address from your browser to share."})}
     else toast.textContent="Copy the address from your browser to share.";
