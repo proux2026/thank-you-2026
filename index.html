@@ -34,6 +34,7 @@ main{position:relative;z-index:2;min-height:100svh;display:flex;flex-direction:c
 .top{width:100%;max-width:720px;display:flex;justify-content:space-between;align-items:center;min-height:44px}
 .brand{font-size:20px;letter-spacing:-.01em}
 .brand span{color:var(--yellow)}
+.fastrow{text-align:center;margin:10px 0 0;position:relative;z-index:2}
 .link{appearance:none;background:none;border:0;color:#fff;font:inherit;font-size:14px;cursor:pointer;
   min-height:44px;padding:0 4px;text-decoration:underline;text-underline-offset:3px}
 .screen{width:100%;max-width:720px;flex:1;display:flex;flex-direction:column;justify-content:center;animation:fade .9s ease both}
@@ -57,7 +58,7 @@ main{position:relative;z-index:2;min-height:100svh;display:flex;flex-direction:c
 
 /* centre disc */
 .disc{display:block;overflow:visible}
-.disc .seg{fill:none;stroke:rgba(255,255,255,.3);stroke-width:3.4;stroke-linecap:round;transition:stroke .6s ease}
+.disc .seg{fill:none;stroke:rgba(255,255,255,.2);stroke-width:3.4;stroke-linecap:round;transition:stroke .6s ease}
 .disc text{font-family:var(--font);font-weight:400}
 .hero{width:min(50vw,190px);margin:0 auto 20px;animation:bobbig 4s ease-in-out infinite;filter:drop-shadow(0 10px 18px rgba(20,10,60,.35))}
 @keyframes bobbig{0%,100%{transform:translateY(0)}50%{transform:translateY(-6px)}}
@@ -171,6 +172,7 @@ main{position:relative;z-index:2;min-height:100svh;display:flex;flex-direction:c
       <div class="ring" id="ring"></div>
     </div>
     <div class="card" id="card" aria-live="polite"></div>
+    <p class="fastrow"><button class="btn" id="fast" type="button">Next</button></p>
   </section>
 
   <section class="screen center" id="gate" hidden>
@@ -185,7 +187,7 @@ main{position:relative;z-index:2;min-height:100svh;display:flex;flex-direction:c
     <p class="sign" id="sign"></p>
     <div class="actions">
       <button class="btn" id="share" type="button">Send it on</button>
-      <button class="btn ghost" id="again" type="button">Start again</button>
+      <button class="btn ghost" id="again" type="button">Replay</button>
     </div>
     <p class="toast" id="toast" role="status"></p>
     <a class="textlink" href="https://www.viedoc.com" target="_blank" rel="noopener">Visit viedoc.com</a>
@@ -279,7 +281,7 @@ main{position:relative;z-index:2;min-height:100svh;display:flex;flex-direction:c
   function paint(){
     Array.prototype.forEach.call(document.querySelectorAll(".seg"),function(s){
       var n=+s.getAttribute("data-i");
-      s.style.stroke=lit[n]?COLORS[n%6]:"";
+      s.style.stroke=lit[n]?"#F4B43D":"";s.style.filter=lit[n]?"drop-shadow(0 0 3px rgba(244,180,61,.8))":"";
     });
   }
   var INK="#2A1E3F";
@@ -403,15 +405,23 @@ main{position:relative;z-index:2;min-height:100svh;display:flex;flex-direction:c
   /* The people arrive on their own, one by one. Tapping any of them hands control to the visitor. */
   var autoTimer=null,autoIdx=0;
   function stopAuto(){clearTimeout(autoTimer);autoTimer=null}
-  function autoplay(){
+  function autoplay(d){
     stopAuto();
     autoTimer=setTimeout(function tick(){
       if(autoIdx>=12){autoTimer=null;return}
       meet(autoIdx++);
       autoTimer=setTimeout(tick,4800);
-    },1000);
+    },d||1000);
   }
   var gateTimer=null;
+  /* Next: go at your own pace. Let it play, or tap Next to meet the next person straight away. */
+  $("fast").addEventListener("click",function(){
+    var i=-1;for(var k=0;k<12;k++){if(!lit[k]){i=k;break}}
+    if(i<0){stopAuto();clearTimeout(gateTimer);gateTimer=null;showGate();return}
+    var wasAuto=!!autoTimer;
+    meet(i);
+    if(wasAuto){autoIdx=i+1;autoplay(4800)}
+  });
   function showGate(){
     stopAuto();
     $("scene").classList.add("released");
@@ -464,8 +474,9 @@ main{position:relative;z-index:2;min-height:100svh;display:flex;flex-direction:c
     $("reveal").disabled=false;$("reveal").classList.remove("open");$("gate").hidden=true;
     kids.forEach(function(b,i){b.classList.remove("lit","sel","hop");b.setAttribute("aria-label",label(i,false))});
     paint();welcome();
-    $("scene").classList.remove("released");$("finale").hidden=true;$("scene").hidden=false;
-    autoIdx=0;autoplay();
+    stopAuto();autoIdx=0;
+    $("scene").classList.remove("released");$("finale").hidden=true;$("scene").hidden=true;$("intro").hidden=false;
+    $("begin").focus({preventScroll:true});
   });
   $("share").addEventListener("click",function(){
     var url=SITE,toast=$("toast");
